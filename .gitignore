@@ -2,6 +2,9 @@
 # as plain static files and must work without a build step on the host.
 node_modules/
 
+# Vercel site staging output (scripts/stage-vercel-site.mjs), rebuilt on deploy
+dist/
+
 # Private source material — never commit or deploy
 New Folder/
 *.rar

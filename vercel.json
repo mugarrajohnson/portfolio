@@ -1,0 +1,63 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "site": {
+      "root": ".",
+      "framework": null,
+      "installCommand": "npm install",
+      "buildCommand": "npm run build && node scripts/stage-vercel-site.mjs",
+      "outputDirectory": "dist"
+    },
+    "contributions_demo": {
+      "root": "streamlit-apps/contributions_demo",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "endline_evaluation": {
+      "root": "streamlit-apps/endline_evaluation",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "traceability_study": {
+      "root": "streamlit-apps/traceability_study",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "rct_demonstration": {
+      "root": "streamlit-apps/rct_demonstration",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "cohort_analysis": {
+      "root": "streamlit-apps/cohort_analysis",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "advanced_dashboard_demo": {
+      "root": "streamlit-apps/advanced_dashboard_demo",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "ml_supervised_demo": {
+      "root": "streamlit-apps/ml_supervised_demo",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    },
+    "agriculture_demo": {
+      "root": "streamlit-apps/agriculture_demo",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    { "source": "/demos/contributions/:path*", "destination": { "service": "contributions_demo" } },
+    { "source": "/demos/endline/:path*", "destination": { "service": "endline_evaluation" } },
+    { "source": "/demos/traceability/:path*", "destination": { "service": "traceability_study" } },
+    { "source": "/demos/rct/:path*", "destination": { "service": "rct_demonstration" } },
+    { "source": "/demos/cohort/:path*", "destination": { "service": "cohort_analysis" } },
+    { "source": "/demos/advanced-analytics/:path*", "destination": { "service": "advanced_dashboard_demo" } },
+    { "source": "/demos/supervised-learning/:path*", "destination": { "service": "ml_supervised_demo" } },
+    { "source": "/demos/vanilla-value-chain/:path*", "destination": { "service": "agriculture_demo" } },
+    { "source": "/(.*)", "destination": { "service": "site" } }
+  ]
+}

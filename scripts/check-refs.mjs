@@ -50,11 +50,13 @@ for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
   seen.add(id);
 }
 
-/* 5. Every local src/href exists on disk. */
+/* 5. Every local src/href exists on disk. /demos/ paths are served by the
+   Streamlit container services in vercel.json, so they never exist as
+   files in the site output. */
 const localRefs = new Set(
   [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
     .map((m) => m[1])
-    .filter((url) => !/^(https?:|#|mailto:|tel:|data:|\/\/)/.test(url))
+    .filter((url) => !/^(https?:|#|mailto:|tel:|data:|\/\/)/.test(url) && !url.startsWith('/demos/'))
 );
 for (const ref of localRefs) {
   const path = decodeURIComponent(ref.split(/[?#]/)[0]);
