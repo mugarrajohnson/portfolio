@@ -18,7 +18,7 @@
    ============================================================ */
 'use strict';
 
-const CACHE_NAME = 'jm-portfolio-v11';
+const CACHE_NAME = 'jm-portfolio-v12';
 
 const PRECACHE_URLS = [
   './',
@@ -30,6 +30,7 @@ const PRECACHE_URLS = [
   './data/life.txt',
   './data/dream.txt',
   './manifest.json',
+  './og-image.jpg',
   './img/vanilla-workshop-800.webp',
   './img/vanilla-workshop-1600.webp',
   './img/favicon-32x32.png',

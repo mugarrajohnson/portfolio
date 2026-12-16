@@ -521,10 +521,28 @@
   $$('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       const value = button.dataset.copy;
-      if (!navigator.clipboard) return;
+      const original = button.getAttribute('aria-label');
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(value);
-        const original = button.getAttribute('aria-label');
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } else {
+          const input = document.createElement('textarea');
+          input.value = value;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          copied = document.execCommand('copy');
+          input.remove();
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (copied) {
         button.classList.add('is-copied');
         button.setAttribute('aria-label', 'Copied');
         setTimeout(() => {
@@ -532,8 +550,6 @@
           button.setAttribute('aria-label', original);
         }, 1800);
         trackEvent('copy_contact', { value });
-      } catch {
-        /* clipboard denied: the address is still selectable */
       }
     });
   });
